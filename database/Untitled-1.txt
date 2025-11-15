@@ -1,0 +1,57 @@
+-- Drop tables if they exist (for clean setup)
+DROP TABLE IF EXISTS bookings;
+DROP TABLE IF EXISTS flights;
+DROP TABLE IF EXISTS passengers;
+DROP TABLE IF EXISTS airlines;
+
+CREATE TABLE IF NOT EXISTS flights (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    flight_number VARCHAR(20) NOT NULL UNIQUE,
+    airline_id INT NOT NULL,
+    origin VARCHAR(100) NOT NULL,
+    destination VARCHAR(100) NOT NULL,
+    departure_time TIMESTAMP NOT NULL,
+    arrival_time TIMESTAMP NOT NULL,
+    capacity INT NOT NULL CHECK (capacity > 0),
+    price DECIMAL(10, 2) NOT NULL CHECK (price >= 0),
+    available_seats INT NOT NULL,
+    status VARCHAR(20) DEFAULT 'SCHEDULED',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (airline_id) REFERENCES airlines(id) ON DELETE CASCADE
+);
+
+-- Insert sample data only
+INSERT IGNORE INTO airlines (name, code) VALUES 
+('Sky Airlines', 'SKY'),
+('Blue Wings', 'BWG'),
+('Air Express', 'AEX'),
+('Global Airways', 'GAW'),
+('Swift Air', 'SWF');
+
+INSERT IGNORE INTO passengers (name, email, phone, passport_number) VALUES 
+('John Doe', 'john.doe@email.com', '+1-555-0123', 'P123456789'),
+('Jane Smith', 'jane.smith@email.com', '+1-555-0456', 'P987654321'),
+('Mike Johnson', 'mike.johnson@email.com', '+1-555-0789', 'P456789123'),
+('Sarah Wilson', 'sarah.wilson@email.com', '+1-555-0321', 'P789123456'),
+('David Brown', 'david.brown@email.com', '+1-555-0654', 'P321654987');
+
+-- Continue with flights and bookings...
+
+-- Check existing data
+SELECT 'Airlines:' as Info;
+SELECT * FROM airlines;
+
+SELECT 'Passengers:' as Info;
+SELECT * FROM passengers;
+
+SELECT 'Flights:' as Info;
+SELECT * FROM flights;
+
+SELECT 'Bookings:' as Info;
+SELECT * FROM bookings;
+
+SELECT 
+    (SELECT COUNT(*) FROM airlines) as total_airlines,
+    (SELECT COUNT(*) FROM passengers) as total_passengers,
+    (SELECT COUNT(*) FROM flights) as total_flights,
+    (SELECT COUNT(*) FROM bookings) as total_bookings;

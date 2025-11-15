@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-plane"></i>
+                <h1>Airline Management System</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </button>
+                <button class="nav-btn" data-section="airlines">
+                    <i class="fas fa-building"></i> Airlines
+                </button>
+                <button class="nav-btn" data-section="flights">
+                    <i class="fas fa-plane-departure"></i> Flights
+                </button>
+                <button class="nav-btn" data-section="passengers">
+                    <i class="fas fa-users"></i> Passengers
+                </button>
+                <button class="nav-btn" data-section="bookings">
+                    <i class="fas fa-ticket-alt"></i> Bookings
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-building"></i>
+                        <div class="stat-info">
+                            <h3 id="total-airlines">0</h3>
+                            <p>Total Airlines</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-plane"></i>
+                        <div class="stat-info">
+                            <h3 id="total-flights">0</h3>
+                            <p>Total Flights</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h3 id="total-passengers">0</h3>
+                            <p>Total Passengers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-ticket-alt"></i>
+                        <div class="stat-info">
+                            <h3 id="total-bookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div id="activity-list" class="activity-list">
+                        <!-- Activity items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Airlines Section -->
+            <section id="airlines" class="section">
+                <div class="section-header">
+                    <h2>Airlines Management</h2>
+                    <button class="btn btn-primary" onclick="showAddAirlineForm()">
+                        <i class="fas fa-plus"></i> Add Airline
+                    </button>
+                </div>
+                
+                <div class="form-container" id="airline-form-container" style="display: none;">
+                    <form id="airline-form" class="form">
+                        <h3>Add New Airline</h3>
+                        <div class="form-group">
+                            <label for="airline-name">Airline Name:</label>
+                            <input type="text" id="airline-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="airline-code">Airline Code:</label>
+                            <input type="text" id="airline-code" required maxlength="3">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Add Airline</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddAirlineForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="data-table">
+                    <table id="airlines-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Code</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="airlines-tbody">
+                            <!-- Airlines data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Flights Section -->
+            <section id="flights" class="section">
+                <div class="section-header">
+                    <h2>Flights Management</h2>
+                    <button class="btn btn-primary" onclick="showAddFlightForm()">
+                        <i class="fas fa-plus"></i> Add Flight
+                    </button>
+                </div>
+                
+                <div class="form-container" id="flight-form-container" style="display: none;">
+                    <form id="flight-form" class="form">
+                        <h3>Add New Flight</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="flight-number">Flight Number:</label>
+                                <input type="text" id="flight-number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="flight-airline">Airline:</label>
+                                <select id="flight-airline" required>
+                                    <option value="">Select Airline</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="flight-origin">Origin:</label>
+                                <input type="text" id="flight-origin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="flight-destination">Destination:</label>
+                                <input type="text" id="flight-destination" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="flight-departure">Departure Time:</label>
+                                <input type="datetime-local" id="flight-departure" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="flight-arrival">Arrival Time:</label>
+                                <input type="datetime-local" id="flight-arrival" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="flight-capacity">Capacity:</label>
+                                <input type="number" id="flight-capacity" required min="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="flight-price">Price:</label>
+                                <input type="number" id="flight-price" required min="0" step="0.01">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Add Flight</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddFlightForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="data-table">
+                    <table id="flights-table">
+                        <thead>
+                            <tr>
+                                <th>Flight Number</th>
+                                <th>Airline</th>
+                                <th>Route</th>
+                                <th>Departure</th>
+                                <th>Arrival</th>
+                                <th>Capacity</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="flights-tbody">
+                            <!-- Flights data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Passengers Section -->
+            <section id="passengers" class="section">
+                <div class="section-header">
+                    <h2>Passengers Management</h2>
+                    <button class="btn btn-primary" onclick="showAddPassengerForm()">
+                        <i class="fas fa-plus"></i> Add Passenger
+                    </button>
+                </div>
+                
+                <div class="form-container" id="passenger-form-container" style="display: none;">
+                    <form id="passenger-form" class="form">
+                        <h3>Add New Passenger</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="passenger-name">Full Name:</label>
+                                <input type="text" id="passenger-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="passenger-email">Email:</label>
+                                <input type="email" id="passenger-email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="passenger-phone">Phone:</label>
+                                <input type="tel" id="passenger-phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="passenger-passport">Passport Number:</label>
+                                <input type="text" id="passenger-passport" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Add Passenger</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddPassengerForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="data-table">
+                    <table id="passengers-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Passport</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="passengers-tbody">
+                            <!-- Passengers data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookings" class="section">
+                <div class="section-header">
+                    <h2>Bookings Management</h2>
+                    <button class="btn btn-primary" onclick="showAddBookingForm()">
+                        <i class="fas fa-plus"></i> New Booking
+                    </button>
+                </div>
+                
+                <div class="form-container" id="booking-form-container" style="display: none;">
+                    <form id="booking-form" class="form">
+                        <h3>Create New Booking</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-passenger">Passenger:</label>
+                                <select id="booking-passenger" required>
+                                    <option value="">Select Passenger</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="booking-flight">Flight:</label>
+                                <select id="booking-flight" required>
+                                    <option value="">Select Flight</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Create Booking</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddBookingForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="data-table">
+                    <table id="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Passenger</th>
+                                <th>Flight</th>
+                                <th>Route</th>
+                                <th>Departure</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-tbody">
+                            <!-- Bookings data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        button { padding: 10px 15px; margin: 5px; }
+        .result { background: #f5f5f5; padding: 10px; margin: 10px 0; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>Airline Management API Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Get All Airlines</h2>
+        <button onclick="testGetAirlines()">Get Airlines</button>
+        <div id="get-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 2: Add New Airline</h2>
+        <input type="text" id="airline-name" placeholder="Airline Name" value="Test Airways">
+        <input type="text" id="airline-code" placeholder="Code" value="TST">
+        <button onclick="testAddAirline()">Add Airline</button>
+        <div id="add-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 3: Test Database Connection</h2>
+        <button onclick="testConnection()">Test Connection</button>
+        <div id="connection-result" class="result"></div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8080/api';
+        
+        async function testGetAirlines() {
+            const resultDiv = document.getElementById('get-result');
+            try {
+                console.log('Testing GET /api/airlines');
+                const response = await fetch(`${API_BASE_URL}/airlines`);
+                const data = await response.json();
+                
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <strong>Success!</strong><br>
+                    Status: ${response.status}<br>
+                    Data: <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+                console.log('Airlines data:', data);
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `<strong>Error:</strong> ${error.message}`;
+                console.error('Error:', error);
+            }
+        }
+        
+        async function testAddAirline() {
+            const resultDiv = document.getElementById('add-result');
+            const name = document.getElementById('airline-name').value;
+            const code = document.getElementById('airline-code').value;
+            
+            try {
+                console.log('Testing POST /api/airlines');
+                const airline = { name, code };
+                console.log('Sending data:', airline);
+                
+                const response = await fetch(`${API_BASE_URL}/airlines`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(airline)
+                });
+                
+                const responseText = await response.text();
+                console.log('Response:', responseText);
+                
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>Success!</strong><br>
+                        Status: ${response.status}<br>
+                        Response: <pre>${responseText}</pre>
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <strong>Error!</strong><br>
+                        Status: ${response.status}<br>
+                        Response: ${responseText}
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `<strong>Error:</strong> ${error.message}`;
+                console.error('Error:', error);
+            }
+        }
+        
+        async function testConnection() {
+            const resultDiv = document.getElementById('connection-result');
+            try {
+                console.log('Testing server connection');
+                const response = await fetch(`${API_BASE_URL}/airlines`);
+                
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <strong>Connection OK!</strong><br>
+                    Server is responding on port 8080<br>
+                    Status: ${response.status}
+                `;
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>Connection Failed!</strong><br>
+                    ${error.message}<br>
+                    Make sure the server is running on port 8080
+                `;
+                console.error('Connection error:', error);
+            }
+        }
+        
+        // Auto-test connection on page load
+        window.onload = function() {
+            testConnection();
+            testGetAirlines();
+        };
+    </script>
+</body>
+</html>
